@@ -58,6 +58,7 @@
         "url": "https://github.com/tmkn/packageanalyzer/issues"
     },
     "devDependencies": {
+        "@oxc-project/types": "^0.93.0",
         "@types/express": "^5.0.6",
         "@types/lodash": "^4.17.28",
         "@types/node": "^26.6.12",
@@ -87,6 +88,7 @@
         "jiti": "^2.7.0",
         "lodash": "^4.18.1",
         "ora": "^10.0.0",
+        "oxc-parser": "^0.131.0",
         "semver": "^7.8.6",
         "spdx-satisfies": "^6.0.1",
         "tar": "^8.2.0",
