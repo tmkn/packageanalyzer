@@ -31,10 +31,10 @@
             "request": "launch",
             "name": "Test Command",
             "skipFiles": ["<node_internals>/**"],
-            "program": "${workspaceFolder}/build/apps/cli/src/cli.js",
+            "program": "${workspaceFolder}/dist/cli.js",
             "args": ["test"],
             // "preLaunchTask": "tsc: build - tsconfig.json",
-            "outFiles": ["${workspaceFolder}/build/**/*.js"],
+            "outFiles": ["${workspaceFolder}/dist/**/*.js"],
             "console": "integratedTerminal"
         },
         {
