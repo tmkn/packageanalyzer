@@ -1,7 +1,7 @@
 /* istanbul ignore file */
 // Used to quickly try out wip things in the context of the CLI
 
-import * as path from "path";
+import * as path from "node:path";
 
 import { Option } from "clipanion";
 

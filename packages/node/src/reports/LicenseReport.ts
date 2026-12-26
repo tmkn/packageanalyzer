@@ -129,8 +129,7 @@ class LicenseCheckPrinter {
 
     private _print(data: Map<IPackage, ILicenseCheckResult>): void {
         const padding = [...data.keys()].reduce(
-            (previous, current) =>
-                current.fullName.length > previous ? current.fullName.length : previous,
+            (previous, current) => Math.max(previous, current.fullName.length),
             0
         );
 

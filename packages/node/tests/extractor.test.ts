@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { Extractor } from "../src/utils/extractor.js";
 
@@ -16,13 +16,13 @@ describe(`Extractor Tests`, () => {
             const [metarpheus, metaroute, metarhia] = (await extractor.extract()).values();
 
             expect(metarpheus.name).toEqual("metarpheus");
-            expect(metarpheus.directDependencies.length).toEqual(0);
+            expect(metarpheus.directDependencies).toHaveLength(0);
 
             expect(metaroute.name).toEqual("metaroute");
-            expect(metaroute.directDependencies.length).toEqual(0);
+            expect(metaroute.directDependencies).toHaveLength(0);
 
             expect(metarhia.name).toEqual("metarhia-jstp");
-            expect(metarhia.directDependencies.length).toEqual(0);
+            expect(metarhia.directDependencies).toHaveLength(0);
             expect(metarhia.version).toBe("0.1.4");
         } catch (e) {
             console.log(e);

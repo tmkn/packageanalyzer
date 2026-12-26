@@ -1,6 +1,6 @@
-import * as path from "path";
-import * as fs from "fs";
-import * as readline from "readline";
+import * as path from "node:path";
+import * as fs from "node:fs";
+import * as readline from "node:readline";
 
 import { type INpmDumpRow } from "../../../shared/src/npm.js";
 import { getPercentage } from "../providers/flatFile.js";
@@ -39,7 +39,7 @@ export class LookupFileCreator {
             const lineByteLength = Buffer.byteLength(line, "utf8");
 
             if (line.startsWith(startToken)) {
-                const json: string = line.endsWith(`,`) ? line.slice(0, line.length - 1) : line;
+                const json: string = line.endsWith(`,`) ? line.slice(0, -1) : line;
                 const length = Buffer.byteLength(json, "utf8");
                 const { doc: pkg }: INpmDumpRow = JSON.parse(json);
 

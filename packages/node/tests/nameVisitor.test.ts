@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { FileSystemPackageProvider } from "../src/providers/folder.js";
 import { type IPackage } from "../../shared/src/package/package.js";
@@ -73,7 +73,7 @@ describe(`visitFromFolder Tests`, () => {
     test(`Test getPackagesBy`, () => {
         const matches = p.getPackagesBy(p => p.name === "@webassemblyjs/wast-parser");
 
-        expect(matches.length).toBe(25);
+        expect(matches).toHaveLength(25);
 
         for (const pkg of matches) {
             expect(pkg.name).toBe("@webassemblyjs/wast-parser");
@@ -83,7 +83,7 @@ describe(`visitFromFolder Tests`, () => {
     test(`Test getPackagesByName`, () => {
         const matches = p.getPackagesByName("has-value");
 
-        expect(matches.length).toBe(32);
+        expect(matches).toHaveLength(32);
 
         for (const pkg of matches) {
             expect(pkg.name).toBe("has-value");
@@ -93,7 +93,7 @@ describe(`visitFromFolder Tests`, () => {
     test(`Test getPackagesByName with version`, () => {
         const matches = p.getPackagesByName("has-value", "1.0.0");
 
-        expect(matches.length).toBe(16);
+        expect(matches).toHaveLength(16);
 
         for (const pkg of matches) {
             expect(pkg.name).toBe("has-value");
@@ -105,7 +105,7 @@ describe(`visitFromFolder Tests`, () => {
 
         expect.assertions(2);
 
-        expect(match).not.toBe(null);
+        expect(match).not.toBeNull();
         expect(match!.name).toBe("has-value");
     });
 
@@ -114,27 +114,27 @@ describe(`visitFromFolder Tests`, () => {
 
         expect.assertions(3);
 
-        expect(match).not.toBe(null);
+        expect(match).not.toBeNull();
         expect(match!.name).toBe("has-value");
         expect(match!.version).toBe("1.0.0");
     });
 
-    test(`Test getPackageByName with version`, () => {
+    test(`Test getPackageByName with non existant version`, () => {
         const match = p.getPackageByName("has-value", "123.456.789");
 
-        expect(match).toBe(null);
+        expect(match).toBeNull();
     });
 
     test(`Test getPackageByName with non existant package`, () => {
         const match = p.getPackageByName("doesntexist");
 
-        expect(match).toBe(null);
+        expect(match).toBeNull();
     });
 
     test(`Test getPackageByName with non existant package and version`, () => {
         const match = p.getPackageByName("doesntexist", "1.0.0");
 
-        expect(match).toBe(null);
+        expect(match).toBeNull();
     });
 
     test(`Test getData`, () => {
@@ -151,7 +151,7 @@ describe(`visitFromFolder Tests`, () => {
         if (dependencies) {
             expect(name).toBe("webpack");
             expect(version).toBe("4.35.2");
-            expect(Object.keys(dependencies as object).length).toBe(24);
+            expect(Object.keys(dependencies as object)).toHaveLength(24);
             expect(license).toBe("MIT");
             expect(typeof scriptsTest).toBe("string");
             expect(missing).toBeUndefined();
@@ -163,10 +163,10 @@ describe(`visitFromFolder Tests`, () => {
         const [{ license, names }, ...rest] = new LicenseUtilities(p).licensesByGroup;
 
         expect(license).toBe("MIT");
-        expect(names.length).toBe(239);
+        expect(names).toHaveLength(239);
 
         expect(rest[0].license).toBe("ISC");
-        expect(rest[0].names.length).toBe(51);
+        expect(rest[0].names).toHaveLength(51);
     });
 });
 

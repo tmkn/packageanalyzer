@@ -1,5 +1,4 @@
-import _ from "lodash";
-const { get } = _;
+import get from "lodash/get.js";
 
 import { AliasName, type IPackageJson } from "../npm.js";
 import { CollectorNode, type ICollectorNode } from "./collector.js";
@@ -114,7 +113,7 @@ export class Package<T extends Record<string, any>> implements IPackage<T> {
         const matches: IPackage<T>[] = [];
 
         this.visit(d => {
-            if (typeof version === "undefined") {
+            if (version === undefined) {
                 if (d.name === name) matches.push(d);
             } else if (d.name === name && d.version === version) {
                 matches.push(d);
@@ -143,8 +142,8 @@ export class Package<T extends Record<string, any>> implements IPackage<T> {
         if (key) {
             const data = this._attachmentData[key];
 
-            if (typeof data === "undefined") {
-                throw new Error(`No attachment data found for "${key.toString()}"`);
+            if (data === undefined) {
+                throw new TypeError(`No attachment data found for "${key.toString()}"`);
             }
 
             return data;

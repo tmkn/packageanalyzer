@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { DumpPackageProvider } from "../../src/providers/folder.js";
 import { LoopsReport } from "../../src/reports/LoopsReport.js";

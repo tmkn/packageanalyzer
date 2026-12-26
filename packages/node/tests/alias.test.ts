@@ -52,7 +52,7 @@ describe(`Alias Tests`, () => {
         const visitor = new Visitor(["dep1", "1.0.0"], provider, new OraLogger());
         const p = await visitor.visit();
 
-        expect(p.directDependencies[0].alias).toBe(null);
+        expect(p.directDependencies[0].alias).toBeNull();
         expect(p.directDependencies[0].name).toBe("dep2");
     });
 });

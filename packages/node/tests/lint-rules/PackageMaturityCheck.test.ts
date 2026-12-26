@@ -113,32 +113,16 @@ describe(`PackageMaturityCheck`, () => {
     });
 
     describe(`pluralization`, () => {
-        test(`correctly uses "days"`, () => {
+        test.each([
+            [`correctly uses "days"`, 2, 4],
+            [`correctly uses "day"`, 1, 2],
+            [`correctly uses "day" & "days"`, 1, 3]
+        ])(`%s`, (_title, daysAgo, timespan) => {
             const now = dayjs();
-            const publicationTime = now.subtract(2, "day");
+            const publicationTime = now.subtract(daysAgo, "day");
             const pkg = scaffoldPackage(publicationTime.toISOString());
 
-            const result = PackageMaturityCheck.check(pkg, { timespan: 4 });
-
-            expect(result).toMatchSnapshot();
-        });
-
-        test(`correctly uses "day"`, () => {
-            const now = dayjs();
-            const publicationTime = now.subtract(1, "day");
-            const pkg = scaffoldPackage(publicationTime.toISOString());
-
-            const result = PackageMaturityCheck.check(pkg, { timespan: 2 });
-
-            expect(result).toMatchSnapshot();
-        });
-
-        test(`correctly uses "day" & "days"`, () => {
-            const now = dayjs();
-            const publicationTime = now.subtract(1, "day");
-            const pkg = scaffoldPackage(publicationTime.toISOString());
-
-            const result = PackageMaturityCheck.check(pkg, { timespan: 3 });
+            const result = PackageMaturityCheck.check(pkg, { timespan });
 
             expect(result).toMatchSnapshot();
         });

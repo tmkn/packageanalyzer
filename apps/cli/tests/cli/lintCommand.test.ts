@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
-import * as fs from "fs";
-import { spawnSync } from "child_process";
+import * as path from "node:path";
+import * as fs from "node:fs";
+import { spawnSync } from "node:child_process";
 
 import { cli } from "../../src/cli/cli.js";
 import { LintCommand } from "../../src/cli/lintCommand.js";
@@ -34,8 +34,8 @@ describe(`Lint Command`, () => {
 
             await command.execute();
 
-            expect(stdout.lines.length).toBe(0);
-            expect(stderr.lines.length).toBe(4);
+            expect(stdout.lines).toHaveLength(0);
+            expect(stderr.lines).toHaveLength(4);
             expect(stderr.lines[0]).toContain(`Error:`);
         });
 
@@ -53,8 +53,8 @@ describe(`Lint Command`, () => {
 
             await command.execute();
 
-            expect(stdout.lines.length).toBe(0);
-            expect(stderr.lines.length).toBe(2);
+            expect(stdout.lines).toHaveLength(0);
+            expect(stderr.lines).toHaveLength(2);
             expect(stderr.lines[0]).toContain(`Error:`);
         });
 
@@ -145,7 +145,11 @@ describe(`Lint Command`, () => {
     });
 
     describe(`--folder`, () => {
-        test(`correctly shows success message`, async () => {
+        test.each([
+            [`correctly shows success message`, `lintFile.js`],
+            [`correctly reports all packages as warnings`, `allWarningLintFile.js`],
+            [`correctly reports all packages as errors`, `allErrorLintFile.js`]
+        ])(`%s`, async (_title, lintFile) => {
             const packageJsonPath = path.join("packages", "node", "tests", "data", "lint_data");
             const lintFilePath = path.join(
                 process.cwd(),
@@ -154,65 +158,7 @@ describe(`Lint Command`, () => {
                 "tests",
                 "data",
                 "lint_data",
-                "lintFile.js"
-            );
-
-            const command = cli.process([
-                `lint`,
-                `--folder`,
-                packageJsonPath,
-                lintFilePath
-            ]) as LintCommand;
-
-            expect.assertions(2);
-            const { mockContext, stdout, stderr } = createMockContext();
-            command.context = mockContext;
-
-            await command.execute();
-
-            expect(stdout.lines).toMatchSnapshot(`stdout`);
-            expect(stderr.lines).toMatchSnapshot(`stderr`);
-        });
-
-        test(`correctly reports all packages as warnings`, async () => {
-            const packageJsonPath = path.join("packages", "node", "tests", "data", "lint_data");
-            const lintFilePath = path.join(
-                process.cwd(),
-                "packages",
-                "node",
-                "tests",
-                "data",
-                "lint_data",
-                "allWarningLintFile.js"
-            );
-
-            const command = cli.process([
-                `lint`,
-                `--folder`,
-                packageJsonPath,
-                lintFilePath
-            ]) as LintCommand;
-
-            expect.assertions(2);
-            const { mockContext, stdout, stderr } = createMockContext();
-            command.context = mockContext;
-
-            await command.execute();
-
-            expect(stdout.lines).toMatchSnapshot(`stdout`);
-            expect(stderr.lines).toMatchSnapshot(`stderr`);
-        });
-
-        test(`correctly reports all packages as errors`, async () => {
-            const packageJsonPath = path.join("packages", "node", "tests", "data", "lint_data");
-            const lintFilePath = path.join(
-                process.cwd(),
-                "packages",
-                "node",
-                "tests",
-                "data",
-                "lint_data",
-                "allErrorLintFile.js"
+                lintFile
             );
 
             const command = cli.process([
@@ -292,16 +238,20 @@ describe(`Lint Command`, () => {
             }
         });
 
-        test(`returns 1 when reports are all 'error'`, async () => {
+        test.each([
+            [`returns 1 when reports are all 'error'`, `allErrorLintFile.js`, 1],
+            [`returns 1 when reports are mixed ('error' & 'warning')`, `allMixedLintFile.js`, 1],
+            [`returns 0 when reports are all 'warning'`, `allWarningLintFile.js`, 0]
+        ])(`%s`, (_title, lintFile, expected) => {
             const lintFilePath = path.join(
                 "packages",
                 "node",
                 "tests",
                 "data",
                 "lint_data",
-                "allErrorLintFile.js"
+                lintFile
             );
-            const { status, stdout, stderr } = spawnSync(
+            const { status } = spawnSync(
                 "node",
                 [cliPath, "lint", "--folder", packageJsonPath, lintFilePath],
                 {
@@ -311,51 +261,7 @@ describe(`Lint Command`, () => {
                 }
             );
 
-            expect(status).toBe(1);
-        });
-
-        test(`returns 1 when reports are mixed ('error' & 'warning')`, async () => {
-            const lintFilePath = path.join(
-                "packages",
-                "node",
-                "tests",
-                "data",
-                "lint_data",
-                "allMixedLintFile.js"
-            );
-            const { status, stdout, stderr } = spawnSync(
-                "node",
-                [cliPath, "lint", "--folder", packageJsonPath, lintFilePath],
-                {
-                    encoding: "utf-8",
-                    stdio: "pipe",
-                    cwd
-                }
-            );
-
-            expect(status).toBe(1);
-        });
-
-        test(`returns 0 when reports are all 'warning'`, async () => {
-            const lintFilePath = path.join(
-                "packages",
-                "node",
-                "tests",
-                "data",
-                "lint_data",
-                "allWarningLintFile.js"
-            );
-            const { status, stdout, stderr } = spawnSync(
-                "node",
-                [cliPath, "lint", "--folder", packageJsonPath, lintFilePath],
-                {
-                    encoding: "utf-8",
-                    stdio: "pipe",
-                    cwd
-                }
-            );
-
-            expect(status).toBe(0);
+            expect(status).toBe(expected);
         });
     });
 });

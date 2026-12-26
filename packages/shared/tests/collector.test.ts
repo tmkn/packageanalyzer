@@ -34,7 +34,7 @@ describe(`Collector Tests`, () => {
         const c = testPkg.collect(pkg => ({ attr: pkg.fullName }));
 
         expect(c.data).toEqual({ attr: "dep1@1.0.0" });
-        expect(c.children.length).toEqual(4);
+        expect(c.children).toHaveLength(4);
         expect(c.children[0].data).toEqual({ attr: "dep2@1.0.0" });
         expect(c.children[3].data).toEqual({ attr: "dep6@2.0.0" });
 
@@ -47,10 +47,10 @@ describe(`Collector Tests`, () => {
         const list = testPkg.collect(pkg => ({ attr: "hello" })).flatten();
         const duplicate = list.find(([[pkg]]) => pkg.fullName === "duplicate@2.0.0");
 
-        expect(list.length).toEqual(7);
+        expect(list).toHaveLength(7);
 
         expect(duplicate).toBeDefined();
-        expect(duplicate![0].length).toEqual(2);
+        expect(duplicate![0]).toHaveLength(2);
         expect(duplicate![1]).toEqual({ attr: "hello" });
     });
 });

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { type BaseContext } from "clipanion";
 import nock from "nock";
 
-import { Writable } from "stream";
+import { Writable } from "node:stream";
 import { type IPackage } from "../../shared/src/package/package.js";
 import {
     AbstractReport,

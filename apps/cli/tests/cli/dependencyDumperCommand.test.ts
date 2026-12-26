@@ -1,6 +1,6 @@
 import { describe, test, expect, beforeAll, vi, afterAll } from "vitest";
-import * as path from "path";
-import { promises as fs } from "fs";
+import * as path from "node:path";
+import { promises as fs } from "node:fs";
 
 import { cli } from "../../src/cli/cli.js";
 import {
@@ -43,8 +43,8 @@ describe(`Dependency Dumper`, () => {
         await command.execute();
 
         const folder = await fs.readdir(outputFolder);
-        expect(folder.length).toEqual(7);
-        expect(stderr.lines.length).toEqual(0);
+        expect(folder).toHaveLength(7);
+        expect(stderr.lines).toHaveLength(0);
     });
 
     // unimportant test/takes too long

@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { type IPackage } from "../../shared/src/package/package.js";
 import { FileSystemPackageProvider } from "../src/providers/folder.js";
@@ -71,7 +71,7 @@ describe(`Package Tests`, () => {
         const path = new PathUtilities(p).path;
         const [[name, version]] = path;
 
-        expect(path.length).toBe(1);
+        expect(path).toHaveLength(1);
         expect(name).toBe("testproject1");
         expect(version).toBe("1.0.0");
     });
@@ -85,7 +85,7 @@ describe(`Package Tests`, () => {
             const path = new PathUtilities(pa2).path;
             const [[name1, version1], [name2, version2], [name3, version3]] = path;
 
-            expect(path.length).toBe(3);
+            expect(path).toHaveLength(3);
 
             expect(name1).toBe("testproject1");
             expect(version1).toBe("1.0.0");
@@ -99,7 +99,7 @@ describe(`Package Tests`, () => {
     });
 
     test(`Check loops`, () => {
-        expect(new LoopUtilities(p).loops.length).toBe(0);
+        expect(new LoopUtilities(p).loops).toHaveLength(0);
     });
 
     test(`Deprecation flag`, () => {
@@ -242,14 +242,14 @@ describe(`Checks Name and Version extraction`, () => {
         const [name, version] = getPackageVersionfromString(`foo`);
 
         expect(name).toBe("foo");
-        expect(version).toBe(undefined);
+        expect(version).toBeUndefined();
     });
 
     test(`Finds only name for local package`, () => {
         const [name, version] = getPackageVersionfromString(`@foo`);
 
         expect(name).toBe("@foo");
-        expect(version).toBe(undefined);
+        expect(version).toBeUndefined();
     });
 
     test(`Fails to parse, throws local package 1`, () => {

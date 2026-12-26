@@ -17,7 +17,7 @@ export class LicenseUtilities {
             const licenses = this._p.getData("licenses");
 
             //check if license field is set
-            if (typeof license !== "undefined") {
+            if (license !== undefined) {
                 if (typeof license === "string") {
                     return license;
                 } else if (this._isLicenseObject(license)) {
@@ -29,7 +29,7 @@ export class LicenseUtilities {
             } else if (Array.isArray(licenses)) return licenses.map(l => l.type).join(",");
             //weird format | not set -> fail
             else {
-                throw new Error(`Unable to parse license`);
+                throw new TypeError(`Unable to parse license`);
             }
         } catch {
             return `PARSE ERROR: ${this._p.fullName}`;

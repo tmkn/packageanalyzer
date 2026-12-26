@@ -27,7 +27,7 @@ export class UpdateInfoCommand extends CliCommand<UpdateInfoReport> {
     static override readonly paths = [[`update`]];
 
     getReports(): UpdateInfoReport {
-        if (typeof this.package === "undefined") throw new Error(`Please specify a package.`);
+        if (this.package === undefined) throw new Error(`Please specify a package.`);
 
         const updateInfoParams: IUpdateInfoParams = {
             package: this.package

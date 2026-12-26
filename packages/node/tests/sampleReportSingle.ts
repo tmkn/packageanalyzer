@@ -1,4 +1,4 @@
-import path from "path";
+import path from "node:path";
 
 import { TreeReport } from "../src/reports/TreeReport.js";
 import { DumpPackageProvider } from "../src/providers/folder.js";

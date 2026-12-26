@@ -20,7 +20,7 @@ describe("validateKeys", () => {
             const rule = new ValidateKey();
             const result = rule.check(pkg, "description");
 
-            expect(result).toBe(undefined);
+            expect(result).toBeUndefined();
         });
     });
 
@@ -35,7 +35,7 @@ describe("validateKeys", () => {
                 validator: data => data === `hello world`
             });
 
-            expect(result).toBe(undefined);
+            expect(result).toBeUndefined();
         });
 
         test(`correctly returns error message when custom validator fails`, async () => {

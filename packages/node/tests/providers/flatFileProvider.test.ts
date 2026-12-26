@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { FlatFileProvider } from "../../src/providers/flatFile.js";
 
@@ -61,6 +61,6 @@ describe(`flatFileProvider Tests`, () => {
     test(`Get package info`, async () => {
         const pkgInfo = await provider.getPackageInfo(`ux-company-announcement`);
 
-        expect(pkgInfo).not.toBe(undefined);
+        expect(pkgInfo).toBeDefined();
     });
 });

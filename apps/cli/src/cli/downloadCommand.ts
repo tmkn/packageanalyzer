@@ -25,7 +25,7 @@ export class DownloadCommand extends CliCommand<DownloadReport> {
     static override readonly paths = [[`downloads`]];
 
     getReports(): DownloadReport {
-        if (typeof this.package !== "undefined") {
+        if (this.package !== undefined) {
             const params: IDownloadParams = {
                 package: this.package,
                 url: DownloadCommand.DownloadUrl

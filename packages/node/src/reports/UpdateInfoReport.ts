@@ -41,8 +41,8 @@ export class UpdateInfoReport extends AbstractReport<IUpdateInfoParams> {
         const [name, version] = this.configs.pkg;
 
         try {
-            if (typeof version === "undefined") {
-                throw new Error(`Version info is missing (${name})`);
+            if (version === undefined) {
+                throw new TypeError(`Version info is missing (${name})`);
             }
 
             if (!this._isOnlinePackageProvider(this.provider)) {

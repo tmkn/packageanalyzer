@@ -59,7 +59,7 @@ class BaseDependencyUtilities {
         }, this._includeSelf);
 
         const max: number = [...mostReferred.values()].reduce(
-            (prev, current) => (current > prev ? current : prev),
+            (prev, current) => Math.max(prev, current),
             0
         );
 

@@ -18,7 +18,7 @@ export class DiffUtilities {
                 const newMaintainers: INpmUser[] = [];
 
                 for (const maintainer of toMaintainers) {
-                    const isAlreadyMaintainer = fromMaintainers.find(
+                    const isAlreadyMaintainer = fromMaintainers.some(
                         ({ name: existinMaintainerName }) =>
                             maintainer.name === existinMaintainerName
                     );
@@ -50,7 +50,7 @@ export class DiffUtilities {
         const newPackages: IPackage[] = [];
 
         for (const dep of this._toPkg.directDependencies) {
-            const exists = this._fromPkg.directDependencies.find(
+            const exists = this._fromPkg.directDependencies.some(
                 oldPkg => oldPkg.name === dep.name
             );
 
@@ -80,7 +80,7 @@ export class DiffUtilities {
         const removedPackages: IPackage[] = [];
 
         for (const from of this._fromPkg.directDependencies) {
-            const stillExists = this._toPkg.directDependencies.find(to => to.name === from.name);
+            const stillExists = this._toPkg.directDependencies.some(to => to.name === from.name);
 
             if (!stillExists) removedPackages.push(from);
         }

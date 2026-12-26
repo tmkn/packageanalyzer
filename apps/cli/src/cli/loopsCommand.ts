@@ -48,7 +48,7 @@ export class LoopsCommand extends CliCommand<LoopsReport> {
             );
         }
 
-        if (typeof this.package !== "undefined") {
+        if (this.package !== undefined) {
             const params: ILoopParams = {
                 type: this.type,
                 package: this.package

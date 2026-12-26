@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
-import * as fs from "fs";
-import * as os from "os";
+import * as path from "node:path";
+import * as fs from "node:fs";
+import * as os from "node:os";
 
 import { type INpmDumpRow } from "../../shared/src/npm.js";
 import { LookupFileCreator, type ILookupEntry, LookupFileWriter } from "../src/utils/lookup.js";
@@ -18,7 +18,7 @@ describe(`Lookup Creator Tests`, () => {
     });
 
     test(`Correctly identified all packages`, async () => {
-        expect(lookups.length).toBe(10);
+        expect(lookups).toHaveLength(10);
     });
 
     test(`Correctly parsed the first package`, () => {

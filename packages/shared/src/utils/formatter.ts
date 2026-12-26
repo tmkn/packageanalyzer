@@ -12,7 +12,7 @@ export class Formatter implements IFormatter {
     constructor(private readonly _writer: IWriter) {}
 
     writeLine(line: string): void {
-        this._writer.write(`${line}\n`);
+        void this._writer.write(`${line}\n`);
     }
 
     writeGroup(lines: Array<LineKeyValue | string>): void {

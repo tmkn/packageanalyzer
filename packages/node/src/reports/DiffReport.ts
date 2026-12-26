@@ -118,7 +118,7 @@ export class DiffReport extends AbstractReport<IDiffReportParams, [IReportConfig
                     fromPkg.directDependencies.find(({ name }) => name === dependency) ??
                     toPkg.directDependencies.find(({ name }) => name === dependency);
 
-                if (typeof pkg === "undefined") throw new Error();
+                if (pkg === undefined) throw new Error(`Couldn't find package ${dependency}`);
 
                 if (this._dependencyAdded(dependency, fromPkg, toPkg)) {
                     lines.push(this._printStatus(pkg, `added`));
@@ -130,7 +130,8 @@ export class DiffReport extends AbstractReport<IDiffReportParams, [IReportConfig
                         ([from]) => from.name === dependency
                     );
 
-                    if (typeof updatedPackage === "undefined") throw new Error();
+                    if (updatedPackage === undefined)
+                        throw new Error(`Couldn't find updated package ${dependency}`);
 
                     lines.push(this._printStatus(updatedPackage[0], updatedPackage[1]));
                 } else {

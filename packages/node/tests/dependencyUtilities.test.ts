@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "path";
+import * as path from "node:path";
 
 import { type IPackage } from "../../shared/src/package/package.js";
 import { FileSystemPackageProvider } from "../src/providers/folder.js";
@@ -24,7 +24,7 @@ describe(`Dependency Utilities Tests`, () => {
 
         expect(mostDeps.name).toBe("react");
         expect(mostDeps.version).toBe("16.8.6");
-        expect(mostDeps.directDependencies.length).toBe(4);
+        expect(mostDeps.directDependencies).toHaveLength(4);
     });
 
     test(`Checks package that is most referred`, () => {
@@ -87,7 +87,7 @@ describe(`Dependency Utilities Tests`, () => {
     });
 
     test(`Check all`, () => {
-        expect(new DependencyUtilities(p).withSelf.all.length).toBe(14);
+        expect(new DependencyUtilities(p).withSelf.all).toHaveLength(14);
     });
 
     test(`Check distinct`, () => {
