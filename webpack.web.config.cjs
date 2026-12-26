@@ -14,7 +14,6 @@ const compiler = webpack({
                 use: {
                     loader: "ts-loader",
                     options: {
-                        projectReferences: true,
                         configFile: "./tsconfig.json",
                         transpileOnly: true,
                         // TS5069: Option 'declarationMap' cannot be specified without specifying option 'declaration' or option 'composite'.
