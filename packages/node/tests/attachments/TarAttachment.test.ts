@@ -67,6 +67,22 @@ describe(`TarAttachment Tests`, () => {
         await expect(tarAttachment({ p, ...logStub })).rejects.toThrow();
     });
 
+    test(`throws on unsuccessful HTTP response`, async () => {
+        nock("https://example.com").get("/").reply(404);
+
+        const tarAttachment = createTarAttachment();
+        const p: IPackage = createMockPackage({
+            dist: {
+                tarball: `https://example.com`,
+                shasum: `1234`
+            }
+        });
+
+        await expect(tarAttachment({ p, ...logStub })).rejects.toThrow(
+            `Failed to download tarball: HTTP 404`
+        );
+    });
+
     afterAll(() => {
         nock.cleanAll();
         nock.enableNetConnect();
