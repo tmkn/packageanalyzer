@@ -1,54 +1,7 @@
-import * as ts from "typescript";
-
-//istanbul ignore next
-class InMemoryCompilerHost implements ts.CompilerHost {
-    public files = new Map<string, string>();
-
-    getSourceFile(
-        fileName: string,
-        languageVersion: ts.ScriptTarget,
-        _onError?: ((message: string) => void) | undefined,
-        _shouldCreateNewSourceFile?: boolean | undefined
-    ): ts.SourceFile | undefined {
-        const src = this.files.get(fileName);
-
-        if (src) {
-            return ts.createSourceFile(fileName, src, languageVersion);
-        }
-    }
-    getDefaultLibFileName(_options: ts.CompilerOptions): string {
-        return "lib.d.ts";
-    }
-    writeFile(
-        _filename: string,
-        _data: string,
-        _writeByteOrderMark: boolean,
-        _onError?: (message: string) => void
-    ): void {
-        console.log("writeFile not implemented");
-    }
-    getCurrentDirectory(): string {
-        return "";
-    }
-    getCanonicalFileName(fileName: string): string {
-        return fileName;
-    }
-    useCaseSensitiveFileNames(): boolean {
-        return true;
-    }
-    getNewLine(): string {
-        return "\n";
-    }
-    fileExists(fileName: string): boolean {
-        return this.files.has(fileName);
-    }
-    readFile(fileName: string): string | undefined {
-        return this.files.get(fileName);
-    }
-}
+import { SyntaxKind, type Node } from "typescript/ast";
+import { API } from "typescript/sync";
 
 export class CodeAnalyzer {
-    private readonly _sourceFile: ts.SourceFile;
     private _statements = 0;
     private _imports = 0;
     private _exports = 0;
@@ -65,17 +18,18 @@ export class CodeAnalyzer {
         return this._statements;
     }
 
-    private constructor(private readonly _src: string) {
-        this._sourceFile = ts.createSourceFile(`_filename`, _src, ts.ScriptTarget.ESNext, true);
+    private constructor(src: string) {
+        using api = new API();
+        using file = api.createSourceFile(`/_filename.ts`, src);
 
-        this._walk();
+        this._walk(file.sourceFile);
     }
 
-    private _walk(): void {
-        const walk = (node: ts.Node): void => {
+    private _walk(sourceFile: Node): void {
+        const walk = (node: Node): void => {
             this._statements++;
 
-            if (node.kind === ts.SyntaxKind.PropertyAccessExpression) {
+            if (node.kind === SyntaxKind.PropertyAccessExpression) {
                 const [first, , third] = node.getChildren();
 
                 if (first?.getText() === `module` && third?.getText() === `exports`) {
@@ -83,7 +37,7 @@ export class CodeAnalyzer {
                 }
             }
 
-            if (node.kind === ts.SyntaxKind.CallExpression) {
+            if (node.kind === SyntaxKind.CallExpression) {
                 const [first] = node.getChildren();
 
                 if (first?.getText() === `require`) {
@@ -91,10 +45,10 @@ export class CodeAnalyzer {
                 }
             }
 
-            ts.forEachChild(node, walk);
+            node.forEachChild(walk);
         };
 
-        walk(this._sourceFile);
+        walk(sourceFile);
     }
 
     /*public static FromFile(filePath: string): CodeAnalyzer {
