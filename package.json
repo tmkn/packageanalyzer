@@ -73,7 +73,7 @@
         "oxlint-tsgolint": "^7.0.2006",
         "ts-loader": "^9.6.2",
         "tsdown": "^0.23.11",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.5",
         "vitest": "^5.0.1",
         "webpack": "^5.114.2"
