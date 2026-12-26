@@ -20,25 +20,26 @@ describe(`TarAttachment Tests`, () => {
 
     test(`downloads tarball and extracts content`, async () => {
         const tgzPath = path.join("packages", "node", "tests", "data", "js-tokens-4.0.0.tgz");
-        const scope = nock("https://example.com")
-            .get("/")
-            .reply(200, (uri, requestBody) => {
-                return fs.createReadStream(tgzPath);
-            });
+
+        const scope = nock("https://example.com").get("/").replyWithFile(200, tgzPath, {
+            "Content-Type": "application/gzip"
+        });
 
         const tarAttachment = createTarAttachment();
+
         const pkgJson: IMockPackageJson = {
             dist: {
                 tarball: `https://example.com`,
                 shasum: `1234`
             }
         };
+
         const p: IPackage = createMockPackage(pkgJson);
 
         const data = await tarAttachment({ p, ...logStub });
 
-        expect.assertions(1);
         expect(data.files.size).toBe(5);
+        expect(scope.isDone()).toBe(true);
     });
 
     test(`uses cache`, async () => {
