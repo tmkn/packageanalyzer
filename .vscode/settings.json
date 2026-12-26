@@ -1,9 +1,9 @@
 {
-    "typescript.tsdk": "node_modules/typescript/lib",
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
     "editor.bracketPairColorization.enabled": true,
-    "typescript.referencesCodeLens.showOnAllFunctions": true,
-    "typescript.referencesCodeLens.enabled": true,
-    "typescript.implementationsCodeLens.enabled": true,
+    "js/ts.referencesCodeLens.showOnAllFunctions": true,
+    "js/ts.referencesCodeLens.enabled": true,
+    "js/ts.implementationsCodeLens.enabled": true,
     "task.allowAutomaticTasks": "on",
     "editor.formatOnSave": true,
     "oxc.fmt.configPath": ".oxfmtrc.json",
