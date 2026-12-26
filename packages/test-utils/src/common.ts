@@ -132,19 +132,25 @@ export function setupRegistryMocks(
     registryUrl = `https://registry.npmjs.com`
 ): nock.Scope {
     const provider = new DumpPackageProvider(folder);
+
     const scope = nock(registryUrl)
         .persist()
-        .get(new RegExp(`(.*?)`))
-        .reply((uri, body, cb) => {
-            const [name, version] = uri.split(`/`).filter(part => part !== ``);
+        .get(/.*/)
+        .reply(async (request: Request): Promise<[number, unknown]> => {
+            const url = new URL(request.url);
+            const [name, version] = url.pathname.split(`/`).filter(part => part !== ``);
 
             if (name && version) {
-                provider.getPackageJson(name, version).then(data => cb(null, [200, data]));
+                return [200, await provider.getPackageJson(name, version)];
             } else if (name && !version) {
-                provider.getPackageMetadata(name).then(data => cb(null, [200, data!]));
-            } else {
-                cb(null, [500, `NO DATA AVAILABLE [Name: ${name} | Version: ${version}]`]);
+                const data = await provider.getPackageMetadata(name);
+
+                if (data) {
+                    return [200, data];
+                }
             }
+
+            return [500, `NO DATA AVAILABLE [Name: ${name} | Version: ${version}]`];
         });
 
     return scope;
