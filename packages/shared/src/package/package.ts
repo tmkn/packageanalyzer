@@ -143,7 +143,7 @@ export class Package<T extends Record<string, any>> implements IPackage<T> {
             const data = this._attachmentData[key];
 
             if (data === undefined) {
-                throw new TypeError(`No attachment data found for "${key.toString()}"`);
+                throw new Error(`No attachment data found for "${key.toString()}"`);
             }
 
             return data;

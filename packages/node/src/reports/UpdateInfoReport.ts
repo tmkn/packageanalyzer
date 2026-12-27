@@ -42,7 +42,7 @@ export class UpdateInfoReport extends AbstractReport<IUpdateInfoParams> {
 
         try {
             if (version === undefined) {
-                throw new TypeError(`Version info is missing (${name})`);
+                throw new Error(`Version info is missing (${name})`);
             }
 
             if (!this._isOnlinePackageProvider(this.provider)) {

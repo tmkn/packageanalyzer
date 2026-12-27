@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "node:path";
-import * as fs from "node:fs";
-import { spawnSync } from "node:child_process";
+import * as path from "path";
+import * as fs from "fs";
+import { spawnSync } from "child_process";
 
 import { cli } from "../../src/cli/cli.js";
 import { LintCommand } from "../../src/cli/lintCommand.js";

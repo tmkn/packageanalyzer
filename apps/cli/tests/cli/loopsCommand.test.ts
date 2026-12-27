@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import * as path from "node:path";
+import * as path from "path";
 
 import { cli } from "../../src/cli/cli.js";
 import { FileSystemPackageProvider } from "../../../../packages/node/src/providers/folder.js";

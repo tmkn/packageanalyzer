@@ -92,7 +92,7 @@ export class FileSystemPackageProvider implements IPackageJsonProvider {
         let pkg: IPackageJson;
 
         if (versions === undefined) {
-            throw new TypeError(`Couldn't find package ${name}`);
+            throw new Error(`Couldn't find package ${name}`);
         }
 
         //load latest available version

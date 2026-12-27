@@ -1,6 +1,6 @@
-import path from "node:path";
-import fs from "node:fs";
-import { spawnSync } from "node:child_process";
+import path from "path";
+import fs from "fs";
+import { spawnSync } from "child_process";
 import { describe, test, expect, beforeAll } from "vitest";
 
 import { CliCommand } from "../../src/cli/common.js";

@@ -1,8 +1,8 @@
 /* istanbul ignore file */
 
-import * as path from "node:path";
-import * as fs from "node:fs";
-import { Server } from "node:http";
+import * as path from "path";
+import * as fs from "fs";
+import { Server } from "http";
 
 import express from "express";
 

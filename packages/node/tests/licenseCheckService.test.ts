@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll } from "vitest";
-import * as path from "node:path";
+import * as path from "path";
 
 import { type IPackage } from "../../shared/src/package/package.js";
 import { OraLogger } from "../src/loggers/OraLogger.js";

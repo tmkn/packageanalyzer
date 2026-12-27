@@ -29,7 +29,7 @@ export class LicenseUtilities {
             } else if (Array.isArray(licenses)) return licenses.map(l => l.type).join(",");
             //weird format | not set -> fail
             else {
-                throw new TypeError(`Unable to parse license`);
+                throw new Error(`Unable to parse license`);
             }
         } catch {
             return `PARSE ERROR: ${this._p.fullName}`;

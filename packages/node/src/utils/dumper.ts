@@ -57,7 +57,7 @@ export class DependencyDumper {
                 const fullPath = path.join(folder, `metadata.json`);
 
                 if (data === undefined) {
-                    throw new TypeError(`Data for ${dependency} was undefined`);
+                    throw new Error(`Data for ${dependency} was undefined`);
                 }
 
                 await fs.mkdir(folder, { recursive: true });

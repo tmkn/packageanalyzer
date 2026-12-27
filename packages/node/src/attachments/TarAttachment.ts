@@ -42,7 +42,7 @@ class TarAttachment implements IClassAttachment<ITarData> {
         const url = p.getData(`dist.tarball`);
 
         if (typeof url !== "string") {
-            throw new TypeError(`No tarball url found for ${p.fullName}`);
+            throw new Error(`No tarball url found for ${p.fullName}`);
         }
 
         await new Promise<void>((resolve, reject) => {

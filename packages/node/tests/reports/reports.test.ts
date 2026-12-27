@@ -1,5 +1,5 @@
 import { describe, test, expect, vi } from "vitest";
-import * as path from "node:path";
+import * as path from "path";
 
 import { FileSystemPackageProvider } from "../../src/providers/folder.js";
 import {
