@@ -49,7 +49,7 @@ export abstract class AbstractPackageProvider
         }
 
         const allVersions: string[] = Object.keys(info.versions);
-        const versionToResolve = version !== undefined ? version : info["dist-tags"].latest;
+        const versionToResolve = version ?? info["dist-tags"].latest;
         const resolvedVersion: string | null = semver.maxSatisfying(allVersions, versionToResolve);
 
         if (resolvedVersion === null) {
