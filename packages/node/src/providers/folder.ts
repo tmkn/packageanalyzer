@@ -1,5 +1,5 @@
-import * as path from "path";
-import * as fs from "fs";
+import * as path from "node:path";
+import * as fs from "node:fs";
 import * as semver from "semver";
 
 import type {
@@ -76,12 +76,12 @@ export class FileSystemPackageProvider implements IPackageJsonProvider {
         const { name, version } = pkg;
         const versions = this._cache.get(name);
 
-        if (typeof versions === "undefined") {
+        if (versions === undefined) {
             this._cache.set(name, new Map([[version, pkg]]));
         } else {
             const specificVersion = versions.get(version);
 
-            if (typeof specificVersion === "undefined") {
+            if (specificVersion === undefined) {
                 versions.set(version, pkg);
             }
         }
@@ -91,12 +91,12 @@ export class FileSystemPackageProvider implements IPackageJsonProvider {
         const versions = this._cache.get(name);
         let pkg: IPackageJson;
 
-        if (typeof versions === "undefined") {
+        if (versions === undefined) {
             throw new Error(`Couldn't find package ${name}`);
         }
 
         //load latest available version
-        if (typeof version === "undefined") {
+        if (version === undefined) {
             const [latestVersion] = [...versions.keys()].slice(-1);
 
             if (!latestVersion) throw new Error(`Couldn't get latest version for ${name}`);
@@ -104,7 +104,7 @@ export class FileSystemPackageProvider implements IPackageJsonProvider {
             const specificVersion = versions.get(latestVersion);
 
             //should never happen..
-            if (typeof specificVersion === "undefined")
+            if (specificVersion === undefined)
                 throw new Error(`Error extracting latest package ${name}@${version}`);
 
             pkg = specificVersion;
@@ -118,7 +118,7 @@ export class FileSystemPackageProvider implements IPackageJsonProvider {
 
             const specificVersion = versions.get(resolvedVersion);
 
-            if (typeof specificVersion === "undefined")
+            if (specificVersion === undefined)
                 throw new Error(`Couldn't find package ${name}@${version}`);
 
             pkg = specificVersion;

@@ -1,7 +1,7 @@
-import * as readline from "readline";
-import * as fs from "fs";
-import * as os from "os";
-import * as path from "path";
+import * as readline from "node:readline";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
 import * as semver from "semver";
 
 import { OraLogger } from "../loggers/OraLogger.js";
@@ -53,7 +53,7 @@ export class FlatFileProvider implements IPackageJsonProvider {
         const pkgInfo = this._getPackage(name);
 
         //get latest version
-        if (typeof version === "undefined") {
+        if (version === undefined) {
             const latest = pkgInfo["dist-tags"].latest;
             const latestPackageJson = pkgInfo.versions[latest];
 
@@ -64,7 +64,7 @@ export class FlatFileProvider implements IPackageJsonProvider {
         }
         //get specific version
         else {
-            const versions: string[] = [...Object.keys(pkgInfo.versions)];
+            const versions: string[] = Object.keys(pkgInfo.versions);
             const resolvedVersion = semver.maxSatisfying(versions, version);
 
             if (resolvedVersion === null) {
@@ -112,8 +112,8 @@ export class FlatFileProvider implements IPackageJsonProvider {
 
         if (!name || !offset || !length) throw new Error(`Couldn't parse line`);
 
-        const _offset: number = parseInt(offset);
-        const _length: number = parseInt(length);
+        const _offset: number = Number.parseInt(offset);
+        const _length: number = Number.parseInt(length);
         //due to the way newlines are interpreted between different os, we need to correct the offset
         //basically if win add +1 for every newline since win -> \r\n -> 2char, *nix -> \n -> 1char
         const correctedOffset = os.platform() !== "win32" ? _offset : _offset + lineNum;
@@ -130,7 +130,7 @@ export class FlatFileProvider implements IPackageJsonProvider {
     private _getPackage(name: string): IPackageMetadata {
         const cachedPkg = this._getFromCache(name);
 
-        if (typeof cachedPkg !== "undefined") return cachedPkg;
+        if (cachedPkg !== undefined) return cachedPkg;
 
         return this._getFromLookup(name);
     }
@@ -138,8 +138,7 @@ export class FlatFileProvider implements IPackageJsonProvider {
     private _getFromLookup(pkgName: string): IPackageMetadata {
         const lookupInfo = this._lookup.get(pkgName);
 
-        if (typeof lookupInfo === "undefined")
-            throw new Error(`Couldn't finde package "${pkgName}"`);
+        if (lookupInfo === undefined) throw new Error(`Couldn't finde package "${pkgName}"`);
 
         const { offset, length } = lookupInfo;
         const fd = fs.openSync(this._file, "r");

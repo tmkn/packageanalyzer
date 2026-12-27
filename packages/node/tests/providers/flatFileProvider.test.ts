@@ -61,6 +61,6 @@ describe(`flatFileProvider Tests`, () => {
     test(`Get package info`, async () => {
         const pkgInfo = await provider.getPackageInfo(`ux-company-announcement`);
 
-        expect(pkgInfo).not.toBe(undefined);
+        expect(pkgInfo).toBeDefined();
     });
 });

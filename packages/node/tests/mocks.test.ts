@@ -40,7 +40,7 @@ describe(`Mock Tests`, () => {
 
         const deps = new DependencyUtilities(p);
 
-        expect(deps.withSelf.all.length).toBe(3);
+        expect(deps.withSelf.all).toHaveLength(3);
 
         const dep1 = p.getPackageByName(`dep1`);
         const dep2 = p.getPackageByName(`dep2`);
@@ -69,7 +69,7 @@ describe(`Mock Tests`, () => {
 
         const deps = new DependencyUtilities(p);
 
-        expect(deps.withSelf.all.length).toBe(3);
+        expect(deps.withSelf.all).toHaveLength(3);
 
         const dep1 = p.getPackageByName(`dep1`);
         const dep2 = p.getPackageByName(`dep2`);

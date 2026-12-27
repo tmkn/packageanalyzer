@@ -65,7 +65,7 @@ export class Visitor<T extends Attachments = Attachments> implements IPackageVis
         dependencies: INpmKeyValue | undefined
     ): Promise<void> {
         try {
-            if (typeof dependencies === "undefined") return;
+            if (dependencies === undefined) return;
 
             const packages: IPackageJson[] = [];
 

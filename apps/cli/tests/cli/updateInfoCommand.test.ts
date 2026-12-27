@@ -47,7 +47,7 @@ describe(`Update Info Command`, () => {
         await command.execute();
 
         expect(stderr.lines.length).toBeGreaterThan(0);
-        expect(stdout.lines.filter(l => l.trim() !== "").length).toBe(0);
+        expect(stdout.lines.filter(l => l.trim() !== "")).toHaveLength(0);
     });
 
     test(`Fails on wrong provider`, async () => {
@@ -68,7 +68,7 @@ describe(`Update Info Command`, () => {
 
         await command.execute();
         expect(stderr.lines.length).toBeGreaterThan(0);
-        expect(stdout.lines.filter(l => l.trim() !== "").length).toBe(0);
+        expect(stdout.lines.filter(l => l.trim() !== "")).toHaveLength(0);
     });
 
     afterAll(() => {

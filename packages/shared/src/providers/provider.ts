@@ -37,7 +37,7 @@ export abstract class AbstractPackageProvider
             info = await this.getPackageMetadata(name);
 
             if (!info) {
-                const _version: string = typeof version !== "undefined" ? `@${version}` : ``;
+                const _version: string = version !== undefined ? `@${version}` : ``;
                 throw new Error(`Couldn't get package "${name}${_version}"`);
             }
 
@@ -49,8 +49,7 @@ export abstract class AbstractPackageProvider
         }
 
         const allVersions: string[] = Object.keys(info.versions);
-        const versionToResolve =
-            typeof version !== "undefined" ? version : info["dist-tags"].latest;
+        const versionToResolve = version ?? info["dist-tags"].latest;
         const resolvedVersion: string | null = semver.maxSatisfying(allVersions, versionToResolve);
 
         if (resolvedVersion === null) {

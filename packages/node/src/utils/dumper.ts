@@ -1,5 +1,5 @@
-import * as path from "path";
-import { promises as fs } from "fs";
+import * as path from "node:path";
+import { promises as fs } from "node:fs";
 
 import { type IPackage } from "../../../shared/src/package/package.js";
 import { OnlinePackageProvider } from "../providers/online.js";
@@ -56,7 +56,7 @@ export class DependencyDumper {
                 const folder = this._getFolder(baseDir, dependency);
                 const fullPath = path.join(folder, `metadata.json`);
 
-                if (typeof data === "undefined") {
+                if (data === undefined) {
                     throw new Error(`Data for ${dependency} was undefined`);
                 }
 

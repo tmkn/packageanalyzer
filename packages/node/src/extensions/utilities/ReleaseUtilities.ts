@@ -26,7 +26,7 @@ export class ReleaseUtilities {
         try {
             const data = p.getAttachmentData("releaseinfo");
 
-            if (typeof data === "undefined") throw new Error();
+            if (data === undefined) throw new Error(`No release info found for ${p.fullName}`);
 
             return data.published;
         } catch {

@@ -17,7 +17,7 @@ export class LicenseUtilities {
             const licenses = this._p.getData("licenses");
 
             //check if license field is set
-            if (typeof license !== "undefined") {
+            if (license !== undefined) {
                 if (typeof license === "string") {
                     return license;
                 } else if (this._isLicenseObject(license)) {

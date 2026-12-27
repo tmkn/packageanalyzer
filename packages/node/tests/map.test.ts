@@ -26,7 +26,7 @@ describe(`Map tests`, () => {
     });
 
     test(`Correctly sets dependencis`, () => {
-        expect(mapped.dependencies.length).toEqual(1);
+        expect(mapped.dependencies).toHaveLength(1);
     });
 
     test(`Correctly sets parent`, () => {
@@ -34,7 +34,7 @@ describe(`Map tests`, () => {
             current: MappedDependency<unknown>,
             parent: MappedDependency<unknown> | null
         ) => {
-            expect(current.parent === parent).toEqual(true);
+            expect(current.parent).toBe(parent);
 
             for (const child of current.dependencies) {
                 checkParent(child, current);

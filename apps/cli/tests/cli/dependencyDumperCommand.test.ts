@@ -43,8 +43,8 @@ describe(`Dependency Dumper`, () => {
         await command.execute();
 
         const folder = await fs.readdir(outputFolder);
-        expect(folder.length).toEqual(7);
-        expect(stderr.lines.length).toEqual(0);
+        expect(folder).toHaveLength(7);
+        expect(stderr.lines).toHaveLength(0);
     });
 
     // unimportant test/takes too long

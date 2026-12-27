@@ -18,7 +18,7 @@ describe(`Lookup Creator Tests`, () => {
     });
 
     test(`Correctly identified all packages`, async () => {
-        expect(lookups.length).toBe(10);
+        expect(lookups).toHaveLength(10);
     });
 
     test(`Correctly parsed the first package`, () => {

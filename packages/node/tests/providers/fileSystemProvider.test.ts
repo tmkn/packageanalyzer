@@ -18,63 +18,15 @@ describe(`NodeModulesProvider Tests`, () => {
         provider = new FileSystemPackageProvider(destination);
     });
 
-    test(`Found "js-tokens" dependency`, async () => {
-        const name = "js-tokens";
-        const version = "4.0.0";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "loose-envify" dependency`, async () => {
-        const name = "loose-envify";
-        const version = "1.4.0";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "object-assign" dependency`, async () => {
-        const name = "object-assign";
-        const version = "4.1.1";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "prop-types" dependency`, async () => {
-        const name = "prop-types";
-        const version = "15.7.2";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "react-is" dependency`, async () => {
-        const name = "react-is";
-        const version = "16.8.6";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "react" dependency`, async () => {
-        const name = "react";
-        const version = "16.8.6";
-        const dep = await provider.getPackageJson(name, version);
-
-        expect(dep.name).toBe(name);
-        expect(dep.version).toBe(version);
-    });
-
-    test(`Found "scheduler" dependency`, async () => {
-        const name = "scheduler";
-        const version = "0.13.6";
+    test.each([
+        { name: "js-tokens", version: "4.0.0" },
+        { name: "loose-envify", version: "1.4.0" },
+        { name: "object-assign", version: "4.1.1" },
+        { name: "prop-types", version: "15.7.2" },
+        { name: "react-is", version: "16.8.6" },
+        { name: "react", version: "16.8.6" },
+        { name: "scheduler", version: "0.13.6" }
+    ])(`Found "$name" dependency`, async ({ name, version }) => {
         const dep = await provider.getPackageJson(name, version);
 
         expect(dep.name).toBe(name);

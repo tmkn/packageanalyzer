@@ -29,7 +29,7 @@ export class OnlinePackageProvider extends AbstractPackageProvider {
     ): Promise<IPackageMetadata | IUnpublishedPackageMetadata | undefined> {
         const cachedInfo = this._cache.get(name);
 
-        if (typeof cachedInfo !== "undefined") {
+        if (cachedInfo !== undefined) {
             return cachedInfo;
         } else {
             const packageMetadata = await this._queryClient.fetchQuery({

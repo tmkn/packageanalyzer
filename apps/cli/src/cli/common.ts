@@ -31,7 +31,7 @@ export abstract class CliCommand<
         } catch (e: unknown) {
             const stderrFormatter: IFormatter = new Formatter(host.getStderrWriter());
 
-            if (e) stderrFormatter.writeLine(e?.toString());
+            if (e) stderrFormatter.writeLine(e instanceof Error ? e.toString() : String(e));
             this.exitCode = 1;
         } finally {
             await Promise.all([host.getStdoutWriter().flush(), host.getStderrWriter().flush()]);

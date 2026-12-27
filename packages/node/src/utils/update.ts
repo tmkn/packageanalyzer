@@ -19,7 +19,7 @@ interface IUpdateResult {
 export function cleanVersion(rawVersion: string): string {
     const { version } = semver.coerce(rawVersion) ?? {};
 
-    if (typeof version === "undefined") throw new Error(`Couldn't clean version ${rawVersion}`);
+    if (version === undefined) throw new Error(`Couldn't clean version ${rawVersion}`);
 
     return version;
 }
@@ -42,7 +42,7 @@ function latestVersion(pkgInfo: IPackageMetadata): IReleaseInfo {
 }
 
 function getMaxSatisfyingVersion(pkgInfo: IPackageMetadata, version: string): string {
-    const versions: string[] = [...Object.keys(pkgInfo.versions)];
+    const versions: string[] = Object.keys(pkgInfo.versions);
     const maxSatisfying = semver.maxSatisfying(versions, version);
 
     if (maxSatisfying === null) throw new Error(`Couldn't find a version match`);
@@ -53,7 +53,7 @@ function getMaxSatisfyingVersion(pkgInfo: IPackageMetadata, version: string): st
 function getReleaseDate(pkgInfo: IPackageMetadata, version: string): string {
     const releaseDate = pkgInfo.time[version];
 
-    if (typeof releaseDate === "undefined")
+    if (releaseDate === undefined)
         throw new Error(`Couldn't find a release date for ${pkgInfo.name}@${version}`);
 
     return releaseDate;
@@ -65,8 +65,7 @@ async function getNpmPackage(
 ): Promise<IPackageMetadata> {
     const pkgInfo = await provider.getPackageMetadata(name);
 
-    if (typeof pkgInfo === "undefined" || isUnpublished(pkgInfo))
-        throw new Error(`Couldn't get data`);
+    if (pkgInfo === undefined || isUnpublished(pkgInfo)) throw new Error(`Couldn't get data`);
 
     return pkgInfo;
 }

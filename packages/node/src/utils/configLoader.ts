@@ -1,4 +1,4 @@
-import path from "path";
+import path from "node:path";
 import { createJiti } from "jiti";
 
 export async function loadConfig(configPath: string): Promise<unknown> {

@@ -37,7 +37,7 @@ describe(`Diff Utilities Tests`, () => {
 
         expect.assertions(3);
 
-        expect(newPackages.length).toEqual(2);
+        expect(newPackages).toHaveLength(2);
         expect(newDep1).toBeTruthy();
         expect(newDep2).toBeTruthy();
     });
@@ -49,7 +49,7 @@ describe(`Diff Utilities Tests`, () => {
 
         expect.assertions(3);
 
-        expect(removedPackages.length).toEqual(2);
+        expect(removedPackages).toHaveLength(2);
         expect(removedDep1).toBeTruthy();
         expect(removedDep2).toBeTruthy();
     });
@@ -65,7 +65,7 @@ describe(`Diff Utilities Tests`, () => {
                 from.fullName === `updatedDep2@2.0.0` && to.fullName === `updatedDep2@3.0.0`
         );
 
-        expect(updatedPackages.length).toEqual(2);
+        expect(updatedPackages).toHaveLength(2);
         expect(updateDep1).toBeTruthy();
         expect(updateDep2).toBeTruthy();
     });

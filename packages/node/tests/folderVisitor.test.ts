@@ -58,18 +58,18 @@ describe(`visitFromFolder Tests`, () => {
     });
 
     test(`Check loops`, () => {
-        expect(new LoopUtilities(p).loops.length).toBe(50);
+        expect(new LoopUtilities(p).loops).toHaveLength(50);
     });
 
     test(`Check direct dependecies`, async () => {
         const dependencies = p.directDependencies;
 
-        expect(dependencies.length).toEqual(1);
+        expect(dependencies).toHaveLength(1);
         expect(dependencies[0].fullName).toEqual(`webpack@4.35.2`);
 
         const webpackDependencies = dependencies[0].directDependencies;
 
-        expect(webpackDependencies.length).toEqual(24);
+        expect(webpackDependencies).toHaveLength(24);
     });
 
     test(`Check loopPathMap`, () => {

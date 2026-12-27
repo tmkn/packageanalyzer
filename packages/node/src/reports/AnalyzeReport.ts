@@ -224,10 +224,11 @@ function printLoops(p: IPackage, paddingLeft: number, formatter: IFormatter): vo
         const [first] = loops
             .map(l => new PathUtilities(l).pathString)
             .sort((a, b) => a.localeCompare(b));
-        const identBlock: [string, ...string[]] = [``];
-
-        identBlock.push(`affected Packages: [${[...loopPathMap.keys()].join(", ")}]`);
-        identBlock.push(`e.g. ${first}`);
+        const identBlock: [string, ...string[]] = [
+            ``,
+            `affected Packages: [${[...loopPathMap.keys()].join(", ")}]`,
+            `e.g. ${first}`
+        ];
 
         if (loops.length > 1) {
             identBlock.push(`${loops.length - 1} additional loops`);
@@ -248,7 +249,7 @@ function printMostReferred(mostReferred: IMostReferred, formatter: IFormatter): 
     let str: string = `(none)`;
 
     try {
-        if (mostReferred.pkgs.length === 0) throw new Error();
+        if (mostReferred.pkgs.length === 0) throw new Error(`No most referred packages found`);
 
         const names = [...mostReferred.pkgs.values()].map(name => name).join(`, `);
         str = `"[${names}]": ${mostReferred.count}`;

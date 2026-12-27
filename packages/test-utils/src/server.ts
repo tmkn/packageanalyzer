@@ -85,12 +85,12 @@ class MockNpmServer extends AbstractMockServer {
             const { name, version } = req.params;
             const data = this._cache.get(name);
 
-            if (typeof data === "undefined") {
+            if (data === undefined) {
                 res.status(404).send("Not found");
             } else {
                 const versionData = data.versions[version];
 
-                if (typeof versionData === "undefined") {
+                if (versionData === undefined) {
                     res.status(404).send(`version not found: ${version}`);
                 } else {
                     res.json(versionData);
@@ -116,7 +116,7 @@ class MockNpmServer extends AbstractMockServer {
             } else if (name === "missingdates") {
                 const data = this._cache.get("react");
 
-                if (typeof data === "undefined") res.status(404).send({ error: "Not found" });
+                if (data === undefined) res.status(404).send({ error: "Not found" });
                 else {
                     const mock: IPackageMetadata = { ...data };
 
@@ -127,7 +127,7 @@ class MockNpmServer extends AbstractMockServer {
             } else {
                 const data = this._cache.get(name);
 
-                if (typeof data === "undefined") {
+                if (data === undefined) {
                     res.status(404).send({ error: "Not found" });
                 } else {
                     res.json(data);

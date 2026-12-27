@@ -45,8 +45,8 @@ export class LintCommand extends CliCommand<LintReport> {
         const loader = new LintFileLoader(this.lintFile);
         const rules = await loader.getRules();
 
-        let depth = parseInt(this.depth, 10);
-        if (isNaN(depth)) {
+        let depth = Number.parseInt(this.depth, 10);
+        if (Number.isNaN(depth)) {
             depth = Infinity;
         }
 
